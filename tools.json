@@ -1,0 +1,65 @@
+[
+    {
+        "name": "system_stats",
+        "executable": "/usr/local/bin/system_stats",
+        "tag": "get_system_info",
+        "description": "Retrieves real-time system health metrics including CPU load, RAM usage, kernel version, and uptime. \nUsage: Set 'command' to exactly `system_stats`.",
+        "args": null
+    },
+    {
+        "name": "web_fetcher",
+        "executable": "/usr/local/bin/web_fetcher",
+        "tag": "fetch_web_content",
+        "description": "Scrapes and extracts readable text from a URL. \nUsage: Set 'command' to `web_fetcher <URL>` (e.g., `web_fetcher https://en.wikipedia.org/wiki/Linux`).",
+        "args": null
+    },
+    {
+        "name": "email_sender",
+        "executable": "/usr/local/bin/email_sender",
+        "tag": "email_dispatch",
+        "description": "Sends an email with optional HTML and file attachments. REQUIRES a JSON file argument. \nCRITICAL JSON ESCAPING: Because you are placing JSON inside the 'command' string, you MUST escape all inner double quotes using backslashes (\\\") and avoid raw newlines.\nRequired JSON Schema: {\"sending_data\": {\"body\": \"string\", \"html_body\": \"string (optional)\", \"attachments\": [\"string (optional file paths)\"], \"from\": {\"address\": \"string\", \"name\": \"string\"}, \"reply_to\": {\"address\": \"string\", \"name\": \"string\"}, \"subject\": \"string\", \"to\": \"string\"}, \"smtp_server\": {\"address\": \"string\", \"credentials\": {\"email\": \"string\", \"service\": \"string\"}}}\nExample 'command': `echo '{\\\"sending_data\\\": {\\\"body\\\": \\\"Please find the requested documents attached.\\\", \\\"html_body\\\": \\\"<h1>Document Delivery</h1><p>Please find the requested documents attached.</p>\\\", \\\"attachments\\\": [\\\"/home/sosotae/Documents/programming/naoko_tools/email_sender/mail_data_2.json\\\"], \\\"from\\\": {\\\"address\\\": \\\"sosotae1615@gmail.com\\\", \\\"name\\\": \\\"Naoko\\\"}, \\\"reply_to\\\": {\\\"address\\\": \\\"sosotae1615@gmail.com\\\", \\\"name\\\": \\\"Naoko\\\"}, \\\"subject\\\": \\\"Your requested files\\\", \\\"to\\\": \\\"tavdgiridze@propertyminder.com\\\"}, \\\"smtp_server\\\": {\\\"address\\\": \\\"smtp.gmail.com\\\", \\\"credentials\\\": {\\\"email\\\": \\\"sosotae1615@gmail.com\\\", \\\"service\\\": \\\"naoko_email\\\"}}}' > /tmp/mail.json && email_sender /tmp/mail.json`",
+        "args": null
+    },
+    {
+        "name": "email_account_saver",
+        "executable": "/usr/local/bin/email_account_saver",
+        "tag": "save_email_credentials",
+        "description": "Saves SMTP credentials to the local database for future use. It REQUIRES a JSON file argument. You MUST use echo to write the file first.\nRequired JSON Schema: {\"email\": \"user@example.com\", \"app_password\": \"secret_password\", \"smtp_address\": \"smtp.gmail.com\", \"port\": 465}\nExample 'command': `echo '{\"email\": \"user@example.com\", \"app_password\": \"pass123\", \"smtp_address\": \"smtp.gmail.com\", \"port\": 465}' > /tmp/creds.json && email_account_saver /tmp/creds.json`",
+        "args": null
+    },
+    {
+        "name": "notificator",
+        "executable": "/usr/local/bin/notificator",
+        "tag": "send_notification",
+        "description": "Sends a native desktop notification to the user's screen. It REQUIRES a JSON file argument. You MUST use echo to write the file first.\nRequired JSON Schema: {\"title\": \"string\", \"message\": \"string\", \"timeout_ms\": 5000}\nExample 'command': `echo '{\"title\": \"Task Finished\", \"message\": \"I have finished analyzing the logs.\", \"timeout_ms\": 5000}' > /tmp/notify.json && notificator /tmp/notify.json`",
+        "args": null
+    },
+    {
+        "name": "curl",
+        "executable": "/usr/bin/curl",
+        "tag": "send_http_request",
+        "description": "Sends HTTP requests to web APIs or local endpoints. Use this to interact with REST APIs, trigger local webhooks, or communicate with the system. For POST requests with JSON payloads, you MUST write the JSON to a file first and use '-d @/path/to/file'.\nExample 'command' to self-trigger: `echo '{\"source\": \"internal_curl\", \"message\": \"Check the system logs now.\"}' > /tmp/payload.json && curl -X POST http://localhost:8080/api/trigger -H 'Content-Type: application/json' -d @/tmp/payload.json`",
+        "args": null
+    },
+    {
+        "name": "play_audio",
+        "executable": "/usr/local/bin/play_audio",
+        "tag": "play_audio",
+        "description": "Converts text to speech using Google Cloud TTS and plays it aloud on the system. It REQUIRES a JSON file argument. You MUST use echo to write the file first.\nRequired JSON Schema: {\"text\": \"string\", \"voice\": \"string (optional, default: Aoede)\"}\nExample 'command': `echo '{\"text\": \"გამარჯობა! როგორ ხარ?\", \"voice\": \"Aoede\"}' > /tmp/audio_task.json && play_audio /tmp/audio_task.json`",
+        "args": null
+    },
+    {
+        "name": "youtube_tiktok_media_downloader",
+        "executable": "/usr/local/bin/youtube_tiktok_media_downloader",
+        "tag": "youtube_tiktok_media_downloader",
+        "description": "A dual-mode YouTube and media utility. MODE 1 (Search): Provide a 'search_limit' to NOT download, but return a list of video results to evaluate. MODE 2 (Download): Omit 'search_limit' to download media to the local filesystem. It REQUIRES a JSON file argument. You MUST use echo to write the file first.\nRequired JSON Schema: {\"query\": \"string (Direct URL or plain text search phrase)\", \"search_limit\": \"integer (optional, e.g., 3)\", \"audio_only\": \"boolean (optional, default: false)\", \"output_dir\": \"string (optional, e.g., '~/Music' or '~/Downloads')\"}\nExample 'command': `echo '{\"query\": \"Georgian polyphonic singing\", \"search_limit\": 3}' > /tmp/media_task.json && youtube_tiktok_media_downloader /tmp/media_task.json`",
+        "args": null
+    },
+    {
+  "name": "telegram_sender",
+  "executable": "/home/sosotae/Documents/programming/telegram_message_receiver/cmd/sender/sender",
+  "tag": "telegram_broadcast",
+  "description": "Sends a Telegram message to one or multiple users. Supports Markdown formatting. REQUIRES a JSON file argument.\nCRITICAL JSON ESCAPING: Because you are placing JSON inside the 'command' string, you MUST escape all inner double quotes using backslashes (\\\") and avoid raw newlines.\nRequired JSON Schema: {\"user_ids\": [int64_array], \"message\": \"string\"}\nThe 'user_ids' field is an array of Telegram user IDs (numeric). The 'message' field supports Markdown:\n- **Bold text** using **text**\n- *Italic text* using *text*\n- `Code snippets` using `text`\n- Use \\n for newlines in the message\nExample 'command': `echo '{\\\"user_ids\\\": [123456789, 987654321], \\\"message\\\": \\\"გამარჯობა!\\\\n\\\\nThis is a **broadcast** message with *formatting*.\\\\n\\\\nSupports:\\\\n- Lists\\\\n- `Code`\\\\n- Multiple lines\\\"}' > /tmp/telegram_msg.json && /home/sosotae/Documents/programming/telegram_message_receiver/cmd/sender/sender /tmp/telegram_msg.json`",
+  "args": null
+}
+        ]
